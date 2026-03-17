@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brújula de Blindaje Legal para Apps en México (2025)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .medical-blue { background-color: #004A99; }
+        .medical-blue-text { color: #004A99; }
+        .medical-blue-border { border-color: #004A99; }
+        .bg-medical-light { background-color: #F0F7FF; }
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900" x-data="legalCompass()">
+
+    <!-- Header -->
+    <header class="medical-blue text-white py-8 px-4 shadow-lg">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">Brújula de Blindaje Legal para Apps</h1>
+            <p class="text-blue-100 text-lg">Hoja de Ruta para Emprendedores Digitales en México (2025-2026)</p>
+            <div class="mt-4 inline-block bg-blue-800 px-4 py-1 rounded-full text-sm font-semibold">
+                <i class="fas fa-shield-halved mr-2"></i> Cumplimiento Normativo: INDAUTOR | IMPI | COFEPRIS
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-4 md:p-8 -mt-6">
+        
+        <!-- 1. Cuestionario de Diagnóstico Dinámico -->
+        <section class="bg-white rounded-2xl shadow-xl p-6 md:p-10 mb-8 border border-gray-100">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-2xl font-bold medical-blue-text">1. Diagnóstico de Riesgo</h2>
+                <span class="text-sm font-semibold text-gray-400" x-text="`Paso ${step} de 4`"></span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-10">
+                <div class="medical-blue h-2 rounded-full transition-all duration-500" :style="`width: ${(step/4)*100}%`"></div>
+            </div>
+
+            <!-- Steps -->
+            <div x-show="step === 1" x-transition>
+                <h3 class="text-xl font-semibold mb-4">¿Tu aplicación maneja datos de salud o bienestar?</h3>
+                <p class="text-gray-600 mb-6">Incluye signos vitales, historial médico, seguimiento de síntomas o recomendaciones terapéuticas.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button @click="answers.healthData = true; step++" class="p-4 border-2 rounded-xl hover:bg-medical-light hover:medical-blue-border transition-all text-left group">
+                        <div class="font-bold text-lg group-hover:medical-blue-text">Sí, maneja datos de salud</div>
+                        <div class="text-sm text-gray-500">Activa regulaciones de COFEPRIS y LFPDPPP.</div>
+                    </button>
+                    <button @click="answers.healthData = false; step++" class="p-4 border-2 rounded-xl hover:bg-medical-light hover:medical-blue-border transition-all text-left group">
+                        <div class="font-bold text-lg group-hover:medical-blue-text">No, es de uso general</div>
+                        <div class="text-sm text-gray-500">Enfoque en Propiedad Intelectual estándar.</div>
+                    </button>
+                </div>
+            </div>
+
+            <div x-show="step === 2" x-cloak x-transition>
+                <h3 class="text-xl font-semibold mb-4">¿Cuál es el propósito principal de la app?</h3>
+                <p class="text-gray-600 mb-6">Define si buscas lucro directo o es una iniciativa social/altruista.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button @click="answers.commercial = true; step++" class="p-4 border-2 rounded-xl hover:bg-medical-light hover:medical-blue-border transition-all text-left group">
+                        <div class="font-bold text-lg group-hover:medical-blue-text">Uso Comercial / Lucrativo</div>
+                        <div class="text-sm text-gray-500">Requiere protección de marca ante el IMPI.</div>
+                    </button>
+                    <button @click="answers.commercial = false; step++" class="p-4 border-2 rounded-xl hover:bg-medical-light hover:medical-blue-border transition-all text-left group">
+                        <div class="font-bold text-lg group-hover:medical-blue-text">Uso Altruista / Social</div>
+                        <div class="text-sm text-gray-500">Enfoque en derechos de autor y donatarias.</div>
+                    </button>
+                </div>
+            </div>
+
+            <div x-show="step === 3" x-cloak x-transition>
+                <h3 class="text-xl font-semibold mb-4">¿Quién desarrolló el código fuente?</h3>
+                <p class="text-gray-600 mb-6">La titularidad de los derechos patrimoniales depende de la relación laboral.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button @click="answers.employees = true; step++" class="p-4 border-2 rounded-xl hover:bg-medical-light hover:medical-blue-border transition-all text-left group">
+                        <div class="font-bold text-lg group-hover:medical-blue-text">Empleados Internos</div>
+                        <div class="text-sm text-gray-500">Bajo contrato laboral con cláusula de PI.</div>
+                    </button>
+                    <button @click="answers.employees = false; step++" class="p-4 border-2 rounded-xl hover:bg-medical-light hover:medical-blue-border transition-all text-left group">
+                        <div class="font-bold text-lg group-hover:medical-blue-text">Contratistas / Freelance</div>
+                        <div class="text-sm text-gray-500">Requiere contrato de cesión de derechos.</div>
+                    </button>
+                </div>
+            </div>
+
+            <div x-show="step === 4" x-cloak x-transition>
+                <h3 class="text-xl font-semibold mb-4">¿Incluye remedios tradicionales o herbolaria?</h3>
+                <p class="text-gray-600 mb-6">El uso de conocimientos ancestrales está protegido por la Ley Harp.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button @click="answers.traditional = true; step++" class="p-4 border-2 rounded-xl hover:bg-medical-light hover:medical-blue-border transition-all text-left group">
+                        <div class="font-bold text-lg group-hover:medical-blue-text">Sí, usa saberes tradicionales</div>
+                        <div class="text-sm text-gray-500">Alerta crítica: Patrimonio Cultural Colectivo.</div>
+                    </button>
+                    <button @click="answers.traditional = false; step++" class="p-4 border-2 rounded-xl hover:bg-medical-light hover:medical-blue-border transition-all text-left group">
+                        <div class="font-bold text-lg group-hover:medical-blue-text">No, es medicina alopática/tech</div>
+                        <div class="text-sm text-gray-500">Regulación sanitaria estándar.</div>
+                    </button>
+                </div>
+            </div>
+
+            <div x-show="step > 4" x-cloak class="text-center py-10">
+                <div class="text-green-500 text-6xl mb-4"><i class="fas fa-circle-check"></i></div>
+                <h3 class="text-2xl font-bold mb-2">Diagnóstico Completado</h3>
+                <p class="text-gray-600 mb-6">Hemos generado tu hoja de ruta personalizada basada en tus respuestas.</p>
+                <button @click="step = 1; answers = {}" class="text-medical-blue font-semibold hover:underline">Reiniciar Cuestionario</button>
+            </div>
+        </section>
+
+        <!-- 2. Motor de Recomendaciones en Tiempo Real -->
+        <section x-show="step > 4" x-cloak x-transition class="mb-8">
+            <h2 class="text-2xl font-bold mb-6 medical-blue-text flex items-center">
+                <i class="fas fa-lightbulb mr-3"></i> 2. Recomendaciones Estratégicas
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- INDAUTOR -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-500">
+                    <h4 class="font-bold text-lg mb-2">Protección de Código (INDAUTOR)</h4>
+                    <p class="text-sm text-gray-600 mb-4">Debes registrar el código fuente como "Obra de Programa de Computación".</p>
+                    <ul class="text-sm space-y-2">
+                        <li><strong>Formato:</strong> RPDA-01</li>
+                        <li><strong>Vigencia:</strong> Vida del autor + 100 años</li>
+                        <li class="bg-blue-50 p-2 rounded text-blue-800">
+                            <i class="fas fa-info-circle mr-1"></i> 
+                            <span class="cursor-help underline decoration-dotted" title="Derechos que permiten al titular explotar la obra de manera exclusiva o autorizar a otros su explotación.">Derechos Patrimoniales</span>: 
+                            <span x-text="answers.employees ? 'Pertenecen a la empresa (Art. 83 LFDA)' : 'Requieren contrato de cesión expresa (Art. 30 LFDA)'"></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- IMPI -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-purple-500">
+                    <h4 class="font-bold text-lg mb-2">Identidad de Marca (IMPI)</h4>
+                    <p class="text-sm text-gray-600 mb-4">Protege el nombre y logotipo de tu aplicación.</p>
+                    <ul class="text-sm space-y-2">
+                        <li><strong>Clases de Niza:</strong></li>
+                        <li class="flex items-center"><span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded mr-2">9</span> Software descargable</li>
+                        <li class="flex items-center"><span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded mr-2">42</span> SaaS (Software as a Service)</li>
+                        <li x-show="answers.healthData" class="flex items-center"><span class="bg-purple-100 text-purple-800 px-2 py-0.5 rounded mr-2">44</span> Servicios médicos (Telemedicina)</li>
+                    </ul>
+                </div>
+
+                <!-- COFEPRIS -->
+                <div x-show="answers.healthData" class="bg-white p-6 rounded-xl shadow-md border-l-4 border-red-500 md:col-span-2">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Regulación Sanitaria (COFEPRIS)</h4>
+                            <p class="text-sm text-gray-600 mb-4">Tu app califica como <span class="font-bold cursor-help underline decoration-dotted" title="Software destinado a ser utilizado para uno o más fines médicos sin ser parte del hardware de un dispositivo médico.">Software as a Medical Device (SaMD)</span>.</p>
+                        </div>
+                        <span class="bg-red-100 text-red-800 text-xs font-bold px-3 py-1 rounded-full">ALTO RIESGO LEGAL</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
+                        <div class="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <div class="font-bold text-sm">Clasificación (Regla 16)</div>
+                            <div class="text-lg font-bold text-red-600" x-text="getCofeprisClass()"></div>
+                            <div class="text-xs text-gray-500">Basado en Farmacopea 5.0</div>
+                        </div>
+                        <div class="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <div class="font-bold text-sm">Nivel de Riesgo</div>
+                            <div class="text-lg font-bold" x-text="getRiskLevel()"></div>
+                            <div class="text-xs text-gray-500">Impacto en salud del usuario</div>
+                        </div>
+                        <div class="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <div class="font-bold text-sm">Trámite Requerido</div>
+                            <div class="text-sm font-bold">Registro Sanitario de Dispositivo Médico</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Calculadora de Costos Oficiales -->
+        <section x-show="step > 4" x-cloak x-transition class="mb-8">
+            <h2 class="text-2xl font-bold mb-6 medical-blue-text flex items-center">
+                <i class="fas fa-calculator mr-3"></i> 3. Presupuesto de Derechos (2025-2026)
+            </h2>
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="p-4 border-b font-bold text-gray-700">Concepto</th>
+                            <th class="p-4 border-b font-bold text-gray-700">Autoridad</th>
+                            <th class="p-4 border-b font-bold text-gray-700 text-right">Costo (MXN)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="p-4 border-b">Registro de Obra (Software)</td>
+                            <td class="p-4 border-b text-sm text-gray-500">INDAUTOR</td>
+                            <td class="p-4 border-b text-right font-mono">$330.00</td>
+                        </tr>
+                        <tr x-show="answers.commercial">
+                            <td class="p-4 border-b">Registro de Marca (Clase 9 y 42)</td>
+                            <td class="p-4 border-b text-sm text-gray-500">IMPI</td>
+                            <td class="p-4 border-b text-right font-mono">$6,252.82</td>
+                        </tr>
+                        <tr x-show="answers.healthData">
+                            <td class="p-4 border-b">Registro Sanitario (SaMD)</td>
+                            <td class="p-4 border-b text-sm text-gray-500">COFEPRIS</td>
+                            <td class="p-4 border-b text-right font-mono" x-text="formatCurrency(getCofeprisCost())"></td>
+                        </tr>
+                    </tbody>
+                    <tfoot class="bg-medical-light">
+                        <tr>
+                            <td colspan="2" class="p-4 font-bold text-lg">Inversión Total Estimada</td>
+                            <td class="p-4 text-right font-bold text-xl medical-blue-text font-mono" x-text="formatCurrency(calculateTotal())"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div class="p-4 bg-yellow-50 text-xs text-yellow-800 italic">
+                    * Los costos son aproximados y pueden variar según la Resolución Miscelánea Fiscal vigente al momento del pago. No incluyen honorarios legales.
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Generador de Checklist de Documentos -->
+        <section x-show="step > 4" x-cloak x-transition class="mb-8">
+            <h2 class="text-2xl font-bold mb-6 medical-blue-text flex items-center">
+                <i class="fas fa-list-check mr-3"></i> 4. Checklist de Requisitos
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h4 class="font-bold mb-4 flex items-center text-blue-700">
+                        <i class="fas fa-file-code mr-2"></i> Propiedad Intelectual
+                    </h4>
+                    <div class="space-y-3">
+                        <label class="flex items-start space-x-3 cursor-pointer group">
+                            <input type="checkbox" class="mt-1 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm text-gray-700 group-hover:text-gray-900">Código Fuente (Primeras y últimas 10 págs)</span>
+                        </label>
+                        <label class="flex items-start space-x-3 cursor-pointer group">
+                            <input type="checkbox" class="mt-1 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm text-gray-700 group-hover:text-gray-900">Memoria Técnica (Arquitectura y Funcionalidad)</span>
+                        </label>
+                        <label class="flex items-start space-x-3 cursor-pointer group">
+                            <input type="checkbox" class="mt-1 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm text-gray-700 group-hover:text-gray-900">e.firma vigente del Titular</span>
+                        </label>
+                        <label x-show="!answers.employees" class="flex items-start space-x-3 cursor-pointer group">
+                            <input type="checkbox" class="mt-1 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm font-bold text-red-600 group-hover:text-red-700">Contrato de Cesión de Derechos firmado</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h4 class="font-bold mb-4 flex items-center text-red-700">
+                        <i class="fas fa-file-medical mr-2"></i> Cumplimiento Sanitario
+                    </h4>
+                    <div class="space-y-3">
+                        <label class="flex items-start space-x-3 cursor-pointer group">
+                            <input type="checkbox" class="mt-1 h-4 w-4 rounded border-gray-300 text-red-600 focus:ring-red-500">
+                            <span class="text-sm text-gray-700 group-hover:text-gray-900">Análisis de Gestión de Riesgos (ISO 14971)</span>
+                        </label>
+                        <label class="flex items-start space-x-3 cursor-pointer group">
+                            <input type="checkbox" class="mt-1 h-4 w-4 rounded border-gray-300 text-red-600 focus:ring-red-500">
+                            <span class="text-sm text-gray-700 group-hover:text-gray-900">Validación de Software (IEC 62304)</span>
+                        </label>
+                        <label class="flex items-start space-x-3 cursor-pointer group">
+                            <input type="checkbox" class="mt-1 h-4 w-4 rounded border-gray-300 text-red-600 focus:ring-red-500">
+                            <span class="text-sm text-gray-700 group-hover:text-gray-900">Aviso de Privacidad (Datos Sensibles LFPDPPP)</span>
+                        </label>
+                        <label class="flex items-start space-x-3 cursor-pointer group">
+                            <input type="checkbox" class="mt-1 h-4 w-4 rounded border-gray-300 text-red-600 focus:ring-red-500">
+                            <span class="text-sm text-gray-700 group-hover:text-gray-900">Designación de Responsable Sanitario</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Sección de Alertas Críticas -->
+        <section x-show="step > 4" x-cloak x-transition class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 text-red-600 flex items-center">
+                <i class="fas fa-triangle-exclamation mr-3"></i> 5. Alertas Críticas de Cumplimiento
+            </h2>
+            
+            <div class="space-y-4">
+                <!-- Ley Harp -->
+                <div x-show="answers.traditional" class="bg-orange-50 border-l-4 border-orange-500 p-6 rounded-r-xl shadow-sm">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-users-rays text-orange-600 text-xl mr-3"></i>
+                        <h4 class="font-bold text-orange-800">Ley Harp Helú (Patrimonio Indígena)</h4>
+                    </div>
+                    <p class="text-sm text-orange-900 leading-relaxed">
+                        Al utilizar conocimientos tradicionales o herbolaria, entras en el ámbito de la <strong>Ley Federal de Protección del Patrimonio Cultural de los Pueblos y Comunidades Indígenas</strong>. Requieres consentimiento previo, libre e informado. El uso no autorizado puede derivar en sanciones penales y multas severas.
+                    </p>
+                </div>
+
+                <!-- LFPDPPP -->
+                <div x-show="answers.healthData" class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-xl shadow-sm">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-user-shield text-red-600 text-xl mr-3"></i>
+                        <h4 class="font-bold text-red-800">Manejo de Datos Personales Sensibles</h4>
+                    </div>
+                    <p class="text-sm text-red-900 leading-relaxed">
+                        Los datos de salud son considerados <strong>Sensibles</strong> bajo la LFPDPPP. Es obligatorio obtener el consentimiento expreso y por escrito (firma autógrafa o electrónica) del usuario. Tu Aviso de Privacidad debe detallar las medidas de seguridad físicas y técnicas implementadas.
+                    </p>
+                </div>
+
+                <!-- NOM-241 -->
+                <div x-show="answers.healthData" class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-xl shadow-sm">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-vial-circle-check text-blue-600 text-xl mr-3"></i>
+                        <h4 class="font-bold text-blue-800">Nueva NOM-241-SSA1-2025</h4>
+                    </div>
+                    <p class="text-sm text-blue-900 leading-relaxed">
+                        Asegúrate de que tu proceso de desarrollo cumpla con las <strong>Buenas Prácticas de Fabricación</strong>. La nueva norma 2025 exige un Sistema de Gestión de Calidad robusto incluso para desarrolladores de software médico puro.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 py-12 px-4 mt-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="text-sm mb-4">
+                &copy; 2025 Brújula de Blindaje Legal. Desarrollado para el ecosistema emprendedor de México.
+            </p>
+            <p class="text-xs leading-relaxed max-w-2xl mx-auto">
+                <strong>DESCARGO DE RESPONSABILIDAD:</strong> Este software es una herramienta informativa y no constituye asesoría legal formal. Las leyes y tarifas en México están sujetas a cambios constantes. Se recomienda encarecidamente consultar con un abogado especializado antes de realizar cualquier trámite oficial.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function legalCompass() {
+            return {
+                step: 1,
+                answers: {
+                    healthData: null,
+                    commercial: null,
+                    employees: null,
+                    traditional: null
+                },
+                getCofeprisClass() {
+                    if (!this.answers.healthData) return "N/A";
+                    // Lógica simplificada de Regla 16
+                    return "Clase II"; 
+                },
+                getRiskLevel() {
+                    if (!this.answers.healthData) return "Bajo";
+                    return "Moderado / Alto";
+                },
+                getCofeprisCost() {
+                    if (!this.answers.healthData) return 0;
+                    // Tarifa 2025 estimada para Clase II
+                    return 24198.08;
+                },
+                calculateTotal() {
+                    let total = 330; // INDAUTOR
+                    if (this.answers.commercial) total += 6252.82; // IMPI (2 clases)
+                    if (this.answers.healthData) total += this.getCofeprisCost();
+                    return total;
+                },
+                formatCurrency(value) {
+                    return new Intl.NumberFormat('es-MX', {
+                        style: 'currency',
+                        currency: 'MXN',
+                    }).format(value);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
